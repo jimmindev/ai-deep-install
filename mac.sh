@@ -1,3 +1,35 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+fail() { printf '%s\n' "$*" >&2; exit 1; }
+[[ "$(uname -s)/$(uname -m)" == Darwin/arm64 && "$EUID" != 0 ]] || fail "Mac Apple Silicon en mode natif requis. Lancez sans sudo."
+[[ -t 0 ]] || fail "Utilisez Terminal."
+[[ ! -e "$HOME/.ai-deep-cli/aideep.py" ]] || fail "Installation existante conservee. Utilisez ai-deep status."
+export PATH="/opt/homebrew/opt/python@3.12/libexec/bin:/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
+echo 'AI-Deep | Preparation du Mac'
+echo 'Outils Apple, Homebrew et Python 3.12 seront proposes si necessaire.'
+read -r -p 'Continuer ? [oui/N] ' consent
+[[ "$consent" == oui ]] || exit 0
+if ! /usr/bin/xcrun --find git >/dev/null 2>&1; then
+    /usr/bin/xcode-select --install || true
+    read -r -p "Terminez l'installation Apple puis appuyez sur Entree. " done_apple
+    /usr/bin/xcrun --find git >/dev/null 2>&1 || fail 'Outils Apple indisponibles. Relancez apres installation.'
+fi
+if [[ ! -x /opt/homebrew/bin/brew ]]; then
+    tmp=$(/usr/bin/mktemp -t ai-deep-brew)
+    trap '/bin/rm -f -- "$tmp"' EXIT
+    /usr/bin/curl --proto '=https' --proto-redir '=https' -fsSL --retry 2 -o "$tmp" 'https://raw.githubusercontent.com/Homebrew/install/d76ed6a2cee071ed104b97d56dd728fb42db1aef/install.sh'
+    expected='1a3e980f037257256f665a6dd3a67091d6f760e62459ea73c1bbd2e454c6530b'
+    echo "$expected  $tmp" | /usr/bin/shasum -a 256 -c - || fail 'Installateur Homebrew non conforme.'
+    /bin/bash "$tmp"
+    /bin/rm -f -- "$tmp"
+    trap - EXIT
+fi
+python=/opt/homebrew/opt/python@3.12/bin/python3.12
+if [[ ! -x "$python" ]]; then /opt/homebrew/bin/brew install python@3.12; fi
+"$python" -I -c 'import platform,sys;sys.exit(platform.machine()!="arm64")' || fail 'Python ARM64 requis.'
+# The verified private installer handles PowerShell and application-specific tools.
+"$python" -I -B -c "$(cat <<'AIDEEP_PY'
 # AI-Deep installer. Only the authenticated, pinned private bootstrap can run.
 import base64
 import getpass
@@ -63,3 +95,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+AIDEEP_PY
+)"
