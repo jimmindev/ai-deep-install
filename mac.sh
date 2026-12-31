@@ -43,7 +43,7 @@ import warnings
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-EXPECTED = '92b17fb0bc37e7e6d49928040f73b629bc8110351bd6d114cb82d25191ea89f6'
+EXPECTED = '1512c7b3bcb80fe55140d6f83511194ebe64e78fef1846bb9d104d2c309041e1'
 PACKAGE = 'jimmindev/ai-deep-monitor-v2-integral'
 
 
