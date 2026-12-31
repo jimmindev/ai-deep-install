@@ -4,7 +4,7 @@ umask 077
 fail() { printf '%s\n' "$*" >&2; exit 1; }
 [[ "$(uname -s)/$(uname -m)" == Darwin/arm64 && "$EUID" != 0 ]] || fail "Mac Apple Silicon en mode natif requis. Lancez sans sudo."
 [[ -t 0 ]] || fail "Utilisez Terminal."
-[[ ! -e "$HOME/.ai-deep-cli/aideep.py" ]] || fail "Installation existante conservee. Utilisez ai-deep status."
+if [[ -f "$HOME/.ai-deep-cli/aideep.py" ]]; then echo 'Verification de la reprise avant association.'; fi
 export PATH="/opt/homebrew/opt/python@3.12/libexec/bin:/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
 echo 'AI-Deep | Preparation du Mac'
 echo 'Outils Apple, Homebrew et Python 3.12 seront proposes si necessaire.'
@@ -43,7 +43,7 @@ import warnings
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-EXPECTED = '1512c7b3bcb80fe55140d6f83511194ebe64e78fef1846bb9d104d2c309041e1'
+EXPECTED = '3e655004b463e1b6c40e2a8294643364db635c60134bd56aa803165ffd0046cb'
 PACKAGE = 'jimmindev/ai-deep-monitor-v2-integral'
 
 

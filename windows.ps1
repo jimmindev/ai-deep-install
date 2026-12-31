@@ -2,7 +2,7 @@
 & {
 $ErrorActionPreference = 'Stop'
 if ($env:OS -ne 'Windows_NT' -or ![Environment]::Is64BitProcess) { throw 'Ouvrez Windows PowerShell 64 bits.' }
-if (Test-Path -LiteralPath "$HOME\.ai-deep-cli\aideep.py") {throw 'Installation existante conservee. Utilisez ai-deep status.'}
+if (Test-Path -LiteralPath "$HOME\.ai-deep-cli\aideep.py") {Write-Host 'Verification de la reprise avant association.'}
 $oldPath = $env:Path
 $oldTls = [Net.ServicePointManager]::SecurityProtocol
 $PSNativeCommandUseErrorActionPreference = $false
@@ -135,7 +135,7 @@ import warnings
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-EXPECTED = '77a712f4b47b51c75f5258e0b774b793a4877d56403d0110ef6502b1c0870bfa'
+EXPECTED = '2d1f2ce160cb865b79cf423b6ec4d55f919235ff6baac2dd7ef04c33688f851d'
 PACKAGE = 'jimmindev/ai-deep-monitor-v2-integral'
 
 

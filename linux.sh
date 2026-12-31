@@ -2,7 +2,7 @@
 set -euo pipefail
 fail() { printf '%s\n' "$*" >&2; exit 1; }
 [[ "$(uname -s)" == Linux && "$EUID" != 0 && -t 0 ]] || fail 'Ouvrez un terminal Linux avec votre utilisateur habituel, sans sudo.'
-[[ ! -e "$HOME/.ai-deep-cli/aideep.py" ]] || fail 'Installation existante conservee. Utilisez ai-deep status.'
+if [[ -f "$HOME/.ai-deep-cli/aideep.py" ]]; then echo 'Verification de la reprise avant association.'; fi
 export PATH="$HOME/.local/bin:/usr/local/bin:$PATH"
 . /etc/os-release
 case "$ID:$VERSION_CODENAME" in
@@ -129,7 +129,7 @@ import warnings
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-EXPECTED = '77a712f4b47b51c75f5258e0b774b793a4877d56403d0110ef6502b1c0870bfa'
+EXPECTED = '2d1f2ce160cb865b79cf423b6ec4d55f919235ff6baac2dd7ef04c33688f851d'
 PACKAGE = 'jimmindev/ai-deep-monitor-v2-integral'
 
 
